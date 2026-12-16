@@ -1765,7 +1765,7 @@ fn thumbnail(
         ui.painter().rect_stroke(
             rect,
             3.0,
-            Line::new(2.0, theme::OLIVE),
+            Line::new(2.0, theme::ACCENT),
             egui::StrokeKind::Inside,
         );
     }
@@ -1786,7 +1786,7 @@ fn geometry_badge(
     let tint = if included == 0 {
         theme::DANGER
     } else if excluded {
-        theme::OLIVE
+        theme::ACCENT_TEXT
     } else {
         theme::TEXT_DISABLED
     };
@@ -1808,7 +1808,7 @@ fn geometry_badge(
         ui.painter().rect_stroke(
             rect,
             3.0,
-            Line::new(2.0, theme::OLIVE),
+            Line::new(2.0, theme::ACCENT),
             egui::StrokeKind::Inside,
         );
     }
@@ -2080,7 +2080,7 @@ fn fill_properties(
                         ui.spacing_mut().item_spacing.x = 2.0;
                         for (directx, label) in [(true, "DirectX"), (false, "OpenGL")] {
                             let selected = fill.normal_directx == directx;
-                            // Both look like buttons, the selected one in olive.
+                            // Both look like buttons, the selected one in blue.
                             let button =
                                 egui::Button::selectable(selected, label).frame_when_inactive(true);
                             if ui.add(button).clicked() {

@@ -2,9 +2,10 @@
 //! recur across panels (headers, icon buttons, rows, property grids), so that panels don't
 //! each pick their own.
 //!
-//! Surfaces are neutral dark grays with only a hint of olive, so that they don't tint how
-//! colors on the model are judged (Painter is gray for the same reason). The brand colors
-//! mark state: olive for selection and active controls, copper for highlights.
+//! Surfaces are neutral dark grays without a tint of their own, so that they don't shift how
+//! colors on the model are judged (Painter is gray for the same reason). The brand color
+//! marks state: normal map blue for selection and active controls. Copper, from the INKRABBIT
+//! family, is for highlights; green only ever means "OK".
 
 use eframe::egui::{
     self, Color32, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, Image, ImageSource,
@@ -38,12 +39,17 @@ pub const TEXT_WEAK: Color32 = Color32::from_rgb(0x98, 0x98, 0x98);
 /// Hidden or unavailable things.
 pub const TEXT_DISABLED: Color32 = Color32::from_rgb(0x7A, 0x7A, 0x7A);
 
-/// The brand olive: selection outlines, active toggles, success.
-pub const OLIVE: Color32 = Color32::from_rgb(0x7A, 0xB8, 0x30);
-/// Olive as a fill behind light text: selected buttons, slider fills, primary buttons.
-pub const OLIVE_FILL: Color32 = Color32::from_rgb(0x4E, 0x6B, 0x24);
+/// The brand color, the blue of an empty normal map: selection outlines, active toggles.
+/// About 4.3:1 on [`PANEL`], so it is for shapes, not for small text.
+pub const ACCENT: Color32 = Color32::from_rgb(0x80, 0x80, 0xFF);
+/// The accent for small text and small icons, about 6.4:1 on [`PANEL`].
+pub const ACCENT_TEXT: Color32 = Color32::from_rgb(0xA6, 0xA6, 0xFF);
+/// The accent as a fill behind light text: selected buttons, slider fills, primary buttons.
+pub const ACCENT_FILL: Color32 = Color32::from_rgb(0x4C, 0x4C, 0xB0);
 /// Background of a selected row.
-pub const OLIVE_ROW: Color32 = Color32::from_rgb(0x2F, 0x3B, 0x22);
+pub const ACCENT_ROW: Color32 = Color32::from_rgb(0x2E, 0x2E, 0x4A);
+/// Success, always next to a check mark.
+pub const OK: Color32 = Color32::from_rgb(0x7A, 0xB8, 0x30);
 /// The brand copper: highlights such as drop targets, links and the text cursor.
 pub const COPPER: Color32 = Color32::from_rgb(0xC8, 0x88, 0x40);
 
@@ -197,7 +203,7 @@ fn style() -> egui::Style {
         spread: 0,
         color: Color32::from_black_alpha(130),
     };
-    v.selection.bg_fill = OLIVE_FILL;
+    v.selection.bg_fill = ACCENT_FILL;
     v.selection.stroke = Stroke::new(1.0, TEXT_STRONG);
     v.text_cursor.stroke = Stroke::new(2.0, COPPER);
     v.slider_trailing_fill = true;
@@ -227,7 +233,7 @@ fn style() -> egui::Style {
 
     w.active.bg_fill = WIDGET_ACTIVE;
     w.active.weak_bg_fill = WIDGET_ACTIVE;
-    w.active.bg_stroke = Stroke::new(1.0, OLIVE);
+    w.active.bg_stroke = Stroke::new(1.0, ACCENT);
     w.active.fg_stroke = Stroke::new(2.0, TEXT_STRONG);
     w.active.corner_radius = radius;
     w.active.expansion = 0.0;
@@ -320,7 +326,7 @@ pub fn icon_button(ui: &mut Ui, source: ImageSource<'static>, tip: &str) -> Resp
     .on_hover_text(tip)
 }
 
-/// An icon button that toggles a state; olive while on.
+/// An icon button that toggles a state; blue while on.
 pub fn icon_toggle(
     ui: &mut Ui,
     source: ImageSource<'static>,
@@ -444,7 +450,7 @@ pub fn property_grid(ui: &mut Ui, id: impl egui::AsIdSalt) -> egui::Grid {
 }
 
 /// A toggle chip, such as the channels a brush or fill layer sets (color, height, rough …):
-/// outlined in olive while on, as Painter outlines enabled channels.
+/// outlined in blue while on, as Painter outlines enabled channels.
 pub fn chip(ui: &mut Ui, on: bool, text: &str) -> Response {
     // Painted by hand at a fixed size: a button grows and shrinks a pixel or two with its
     // hover state, which makes a column of chips jump under the pointer.
@@ -452,8 +458,8 @@ pub fn chip(ui: &mut Ui, on: bool, text: &str) -> Response {
     let (rect, response) = ui.allocate_exact_size(vec2(width, 24.0), egui::Sense::click());
     let hovered = response.hovered();
     let (fill, stroke, color) = match (on, hovered) {
-        (true, false) => (OLIVE_ROW, Stroke::new(1.0, OLIVE), TEXT_STRONG),
-        (true, true) => (OLIVE_FILL, Stroke::new(1.0, OLIVE), TEXT_STRONG),
+        (true, false) => (ACCENT_ROW, Stroke::new(1.0, ACCENT), TEXT_STRONG),
+        (true, true) => (ACCENT_FILL, Stroke::new(1.0, ACCENT), TEXT_STRONG),
         (false, false) => (WIDGET, Stroke::new(1.0, WIDGET), TEXT_WEAK),
         (false, true) => (WIDGET_HOVER, Stroke::new(1.0, BORDER_STRONG), TEXT),
     };
@@ -471,12 +477,12 @@ pub fn chip(ui: &mut Ui, on: bool, text: &str) -> Response {
 
 /// The confirming button of a dialog.
 pub fn primary_button(text: &str) -> egui::Button<'static> {
-    egui::Button::new(RichText::new(text).color(TEXT_STRONG)).fill(OLIVE_FILL)
+    egui::Button::new(RichText::new(text).color(TEXT_STRONG)).fill(ACCENT_FILL)
 }
 
 // ---- Rows ----
 
-/// Background of list rows (texture sets, layers, effects): olive with an outline when
+/// Background of list rows (texture sets, layers, effects): blue with an outline when
 /// selected, a lighter gray when hovered.
 pub fn paint_row(ui: &Ui, rect: egui::Rect, selected: bool, hovered: bool) {
     let painter = ui.painter();
@@ -484,8 +490,8 @@ pub fn paint_row(ui: &Ui, rect: egui::Rect, selected: bool, hovered: bool) {
         painter.rect(
             rect,
             3.0,
-            OLIVE_ROW,
-            Stroke::new(1.0, OLIVE),
+            ACCENT_ROW,
+            Stroke::new(1.0, ACCENT),
             egui::StrokeKind::Inside,
         );
     } else if hovered {

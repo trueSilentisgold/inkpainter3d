@@ -178,8 +178,8 @@ impl InkApp {
         // Panels can't be dragged narrower or lower than this; their content wraps below it.
         style.separator.extra = MIN_PANEL_SIZE;
         style.separator.color_idle = theme::BORDER;
-        style.separator.color_hovered = theme::OLIVE;
-        style.separator.color_dragged = theme::OLIVE;
+        style.separator.color_hovered = theme::ACCENT;
+        style.separator.color_dragged = theme::ACCENT;
         DockArea::new(&mut state)
             .style(style)
             .show_close_buttons(true)

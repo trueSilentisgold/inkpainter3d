@@ -305,7 +305,7 @@ impl InkApp {
 
     fn menu_bar(&mut self, ui: &mut egui::Ui, rs: &RenderState) {
         egui::MenuBar::new().ui(ui, |ui| {
-            ui.add(theme::icon(icons::INKRABBIT, theme::ICON, theme::OLIVE));
+            ui.add(theme::icon(icons::INKRABBIT, theme::ICON, theme::TEXT));
             ui.menu_button("File", |ui| {
                 self.project_menu(ui, rs);
                 ui.separator();
@@ -879,17 +879,17 @@ fn dialog(ui: &egui::Ui, id: &str) -> egui::Modal {
     egui::Modal::new(egui::Id::new(id)).frame(egui::Frame::window(ui.style()))
 }
 
-/// A button that is olive while selected and a plain control otherwise: the PBR / Stylized
+/// A button that is blue while selected and a plain control otherwise: the PBR / Stylized
 /// switch and the tabs of the export window.
 fn choice_button<'a>(selected: bool, text: impl egui::IntoAtoms<'a>) -> egui::Button<'a> {
     egui::Button::selectable(selected, text).frame_when_inactive(true)
 }
 
-/// A menu entry with an olive check mark while it is on and its shortcut at the right.
+/// A menu entry with a blue check mark while it is on and its shortcut at the right.
 fn menu_check(ui: &mut egui::Ui, on: bool, text: &str, shortcut: &str) -> egui::Response {
     const MARK: f32 = 14.0;
     let mark = if on {
-        egui::Atom::from(theme::icon(icons::CHECK, MARK, theme::OLIVE))
+        egui::Atom::from(theme::icon(icons::CHECK, MARK, theme::ACCENT))
     } else {
         egui::Atom::custom(egui::Id::new("menu check space"), egui::vec2(MARK, MARK))
     };

@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/trueSilentisgold/inkpainter3d/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/trueSilentisgold/inkpainter3d/ci.yml?branch=main&label=CI&color=567428"></a>
-  <img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-567428">
-  <img alt="Platforms: Linux and Windows" src="https://img.shields.io/badge/platform-Linux%20%7C%20Windows-567428">
-  <img alt="Built with Rust" src="https://img.shields.io/badge/built%20with-Rust-B87333">
-  <img alt="Status: early development" src="https://img.shields.io/badge/status-early%20development-B87333">
+  <a href="https://github.com/trueSilentisgold/inkpainter3d/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/trueSilentisgold/inkpainter3d/ci.yml?branch=main&label=CI&color=5454D4"></a>
+  <img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-5454D4">
+  <img alt="Platforms: Linux and Windows" src="https://img.shields.io/badge/platform-Linux%20%7C%20Windows-5454D4">
+  <img alt="Built with Rust" src="https://img.shields.io/badge/built%20with-Rust-2B2B2B">
+  <img alt="Status: early development" src="https://img.shields.io/badge/status-early%20development-2B2B2B">
 </p>
 
 <p align="center">
