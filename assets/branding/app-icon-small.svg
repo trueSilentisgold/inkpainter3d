@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100" role="img" aria-labelledby="title">
+<title id="title">inkpainter3d</title>
+<!-- One stroke only, for 32 px and below. -->
+<defs><clipPath id="inkpainter3d-ball"><circle cx="50" cy="50" r="36"/></clipPath></defs>
+<rect width="100" height="100" rx="15" fill="#8080FF"/>
+<circle cx="50" cy="50" r="36" fill="#1E1E1E"/>
+<g clip-path="url(#inkpainter3d-ball)">
+<path d="M4 16C16 40 38 52 62 57C76 60 77 70 70 76C65 81 58 82 52 80C32 74 14 62 4 44Z" fill="#8080FF" stroke="#8080FF" stroke-width="5" stroke-linejoin="round"/>
+<path d="M4 16C16 40 38 52 62 57C76 60 77 70 70 76C65 81 58 82 52 80C32 74 14 62 4 44Z" fill="#FFFFFF"/>
+</g>
+</svg>

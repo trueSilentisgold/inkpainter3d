@@ -1146,7 +1146,7 @@ impl InkApp {
         ui.painter().rect_stroke(
             rect.shrink(1.0),
             2.0,
-            egui::Stroke::new(2.0, theme::OLIVE),
+            egui::Stroke::new(2.0, theme::ACCENT),
             egui::StrokeKind::Inside,
         );
         if ui.input(|i| i.pointer.any_released())
@@ -1187,7 +1187,7 @@ fn badge(ui: &egui::Ui, response: &egui::Response) {
         egui::vec2(14.0, 14.0),
     );
     ui.painter()
-        .circle_filled(rect.center(), 8.0, theme::OLIVE_FILL);
+        .circle_filled(rect.center(), 8.0, theme::ACCENT_FILL);
     theme::icon(icons::CHECK, 12.0, theme::TEXT_STRONG).paint_at(ui, rect);
 }
 
@@ -1255,7 +1255,7 @@ fn cell(
         painter.rect_stroke(
             rect,
             2.0,
-            egui::Stroke::new(2.0, theme::OLIVE),
+            egui::Stroke::new(2.0, theme::ACCENT),
             egui::StrokeKind::Inside,
         );
     }

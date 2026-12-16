@@ -664,7 +664,7 @@ fn export_list_tab(ui: &mut egui::Ui, window: &ExportWindow) {
             for (file, result) in &window.log {
                 ui.horizontal(|ui| match result {
                     Ok(()) => {
-                        ui.add(theme::icon(icons::CHECK, theme::ICON, theme::OLIVE));
+                        ui.add(theme::icon(icons::CHECK, theme::ICON, theme::OK));
                         ui.label(file);
                     }
                     Err(err) => {

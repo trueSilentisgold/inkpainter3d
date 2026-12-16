@@ -53,7 +53,7 @@ reads or writes files; `ink_render` does everything wgpu and depends only on `in
 `app/layers.rs` for the layer stack panel and the properties of fills and effects,
 `app/project.rs` for the File menu's project commands, `app/export.rs` for the export
 window, `app/presets.rs` for brush presets, `app/stencil.rs` for the stencil and `app/shelf/`
-for the shelf: library folders, thumbnails on worker threads, the online libraries), `theme.rs` (the INKRABBIT look: color tokens, fonts, the SVG icons in `assets/icons`
+for the shelf: library folders, thumbnails on worker threads, the online libraries), `theme.rs` (the look: normal map blue `ACCENT` on neutral grays, green only for "OK"; color tokens, fonts, the SVG icons in `assets/icons`
 and helpers for recurring widgets such as section headers, icon buttons, rows and property
 grids; use them instead of styling widgets ad hoc),
 `report.rs` (bug and crash reports: the logger keeps the last log lines, a panic hook
@@ -282,7 +282,8 @@ Every release also gets a Discord announcement, written by Claude, in
 `.github/announcements/<tag>/`: `message.md` in English, like all texts about the tool
 (Discord markdown, at most 4096 characters, `{release}` becomes the release link) and
 `image.svg`, a 1200 × 675 update image, its text in English too,
-in the INKRABBIT look (start from the previous release's), rendered to `image.png` with
+in the inkpainter3d look (start from the previous release's; up to v0.1.1 they are green, from
+then on the accent is normal map blue `#8080FF`), rendered to `image.png` with
 `scripts/render-announcement.sh <tag>` (needs `cargo install resvg --locked`). Show the owner
 both and **post only after the owner approves**: `announce.yml` is run by hand
 (`gh workflow run announce.yml -f tag=<tag>`) and posts through the `DISCORD_WEBHOOK_URL`

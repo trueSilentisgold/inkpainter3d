@@ -1,4 +1,4 @@
-//! Help > About: the logo, the version, who made it and what it is built on.
+//! Help > About: the app icon, the version, who made it and what it is built on.
 
 use super::{InkApp, dialog};
 use crate::theme;
@@ -16,7 +16,7 @@ impl InkApp {
             ui.vertical_centered(|ui| {
                 ui.add(
                     egui::Image::new(egui::include_image!(
-                        "../../../../assets/branding/inkrabbit-logo.svg"
+                        "../../../../assets/branding/app-icon.svg"
                     ))
                     .fit_to_exact_size(egui::Vec2::splat(72.0)),
                 );
