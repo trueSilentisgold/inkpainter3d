@@ -46,7 +46,7 @@ jobs:
                 embeds: [{
                   title: "inkpainter3d \($tag)",
                   url: $url,
-                  color: 8042544,
+                  color: 8421631,
                   description: $text,
                   image: { url: "attachment://update.png" },
                 }],
