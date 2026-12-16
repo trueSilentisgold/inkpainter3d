@@ -1727,7 +1727,6 @@ impl Compositor {
 
     /// Composites the chunks.
     #[allow(clippy::too_many_arguments)]
-    #[allow(clippy::too_many_arguments)]
     fn run(
         &mut self,
         device: &wgpu::Device,
@@ -2254,7 +2253,6 @@ impl Compositor {
     #[allow(clippy::too_many_arguments)]
     /// For every texel the set's triangles cover, the index of its triangle, or with
     /// `objects` the index of its mesh among the set's ([`Model::objects_in_set`]).
-    #[allow(clippy::too_many_arguments)]
     fn compute_ids(
         &self,
         device: &wgpu::Device,
